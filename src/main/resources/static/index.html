@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Oracle DB Count</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    #countBox { font-size: 24px; color: darkblue; }
+  </style>
+</head>
+<body>
+  <h1>Table Row Count</h1>
+  <div id="countBox">Loading...</div>
+
+  <script>
+    async function fetchCount() {
+      try {
+        let response = await fetch("http://localhost:8081/count"); // calls Spring Boot API
+        let data = await response.text();
+        document.getElementById("countBox").innerText = data;
+      } catch (err) {
+        document.getElementById("countBox").innerText = "Error loading count!";
+        console.error(err);
+      }
+    }
+
+    // fetch count when page loads
+    fetchCount();
+  </script>
+</body>
+</html>
